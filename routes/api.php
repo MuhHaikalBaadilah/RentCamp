@@ -33,7 +33,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     // Admin dan petugas
     Route::middleware('role:admin,petugas')->group(function () {
-        Route::get('dashboard/summary', [DashboardController::class, 'summary']);
+        Route::get('dashboard/summary', DashboardController::class);
         Route::apiResource('renters', RenterController::class);
         Route::patch('rentals/{rental}/return', [RentalController::class, 'return']);
     });
