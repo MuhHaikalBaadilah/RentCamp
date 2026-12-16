@@ -39,7 +39,7 @@ class ItemController extends Controller
     // Barang yang pernah disewa dipertahankan demi riwayat transaksi.
     public function destroy(Item $item): Response
     {
-        abort_if($item->rentalItems()->exists(), 422, 'Barang sudah pernah disewa dan tidak dapat dihapus.');
+        abort_if($item->rentalItems()->exists(), 409, 'Barang sudah pernah disewa dan tidak dapat dihapus.');
 
         $item->delete();
 
