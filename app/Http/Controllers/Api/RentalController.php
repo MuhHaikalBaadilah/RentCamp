@@ -97,7 +97,7 @@ class RentalController extends Controller
         DB::transaction(function () use ($request, $rental) {
             $rental = Rental::lockForUpdate()->findOrFail($rental->id);
 
-            abort_if($rental->status !== 'active', 422, 'Transaksi sudah dikembalikan atau dibatalkan.');
+            abort_if($rental->status !== 'active', 409, 'Transaksi sudah dikembalikan atau dibatalkan.');
 
             $returned = Carbon::parse($request->input('returned_date', today()->toDateString()));
             $conditions = collect($request->input('conditions', []))->pluck('return_condition', 'rental_item_id');
