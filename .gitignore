@@ -24,3 +24,8 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+/.postman/
+/postman/*/
+/storage/framework/views/*
+/storage/framework/cache/*
+/storage/framework/sessions/*
